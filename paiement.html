@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Paiement VIP | B.M.J SERVICE</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,Helvetica,sans-serif;
+}
+
+body{
+    min-height:100vh;
+    background:linear-gradient(rgba(10,20,35,.95),rgba(10,20,35,.95)),
+    url("https://images.unsplash.com/photo-1556741533-f6acd647d2fb");
+    background-size:cover;
+    color:#fff;
+}
+
+/* HEADER */
+header{
+    padding:15px 8%;
+    background:rgba(0,0,0,.45);
+    backdrop-filter:blur(12px);
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+header a{
+    color:#fff;
+    text-decoration:none;
+    font-weight:bold;
+}
+
+/* CONTAINER */
+.container{
+    max-width:900px;
+    margin:60px auto;
+    padding:40px;
+    background:rgba(255,255,255,.12);
+    border-radius:22px;
+    backdrop-filter:blur(18px);
+}
+
+/* TITRES */
+h1{
+    text-align:center;
+    margin-bottom:30px;
+}
+
+h2{
+    margin:25px 0 15px;
+    color:#ffcc80;
+}
+
+/* BOUTONS */
+.buttons{
+    display:flex;
+    flex-wrap:wrap;
+    gap:15px;
+}
+
+button{
+    padding:14px 26px;
+    border:none;
+    border-radius:30px;
+    font-weight:bold;
+    cursor:pointer;
+    background:#ff9800;
+    transition:.3s;
+}
+
+button:hover{
+    transform:translateY(-3px);
+    box-shadow:0 10px 25px rgba(0,0,0,.4);
+}
+
+/* MESSAGE */
+.message{
+    margin-top:30px;
+    padding:25px;
+    background:rgba(0,0,0,.45);
+    border-radius:18px;
+    display:none;
+}
+
+/* NUMERO */
+.number{
+    font-size:20px;
+    font-weight:bold;
+    color:#4caf50;
+    margin-top:10px;
+}
+
+/* FOOTER */
+footer{
+    margin-top:60px;
+    padding:25px;
+    text-align:center;
+    background:rgba(0,0,0,.45);
+    font-size:14px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h2>B.M.J SERVICE</h2>
+    <a href="dashboard.html">Retour au tableau de bord</a>
+</header>
+
+<div class="container">
+    <h1>Abonnement VIP</h1>
+    <p style="text-align:center;opacity:.9">
+        Choisissez votre moyen de paiement pour accéder à la bibliothèque et aux formations VIP.
+    </p>
+
+    <!-- MOBILE MONEY -->
+    <h2>Mobile Money</h2>
+    <div class="buttons">
+        <button onclick="airtel()">Airtel Money</button>
+        <button onclick="notAvailable('Orange Money')">Orange Money</button>
+        <button onclick="notAvailable('M-Pesa')">M-Pesa</button>
+        <button onclick="notAvailable('Africell')">Africell</button>
+    </div>
+
+    <!-- BINANCE -->
+    <h2>Binance</h2>
+    <div class="buttons">
+        <button onclick="notAvailable('USDT')">USDT</button>
+        <button onclick="notAvailable('Bitcoin')">Bitcoin</button>
+        <button onclick="notAvailable('Autres cryptos')">Autres cryptos</button>
+    </div>
+
+    <!-- MESSAGE -->
+    <div id="message" class="message"></div>
+</div>
+
+<footer>
+    © 2026 B.M.J SERVICE – Plateforme de formation professionnelle<br>
+    Responsable : Justin Mussiwa
+</footer>
+
+<script>
+const message = document.getElementById("message");
+
+function airtel(){
+    message.style.display="block";
+    message.innerHTML = `
+        <h3>Paiement Airtel Money</h3>
+        <p>
+            Effectuez votre paiement via <strong>Airtel Money</strong> au numéro suivant :
+        </p>
+        <div class="number">+243 993 585 711</div>
+        <p style="margin-top:15px;opacity:.85">
+            Après paiement, contactez l’administration pour l’activation de votre compte VIP.
+        </p>
+    `;
+}
+
+function notAvailable(method){
+    message.style.display="block";
+    message.innerHTML = `
+        <h3>${method}</h3>
+        <p>
+            Le système de paiement <strong>${method}</strong> n’est pas encore disponible.
+            Merci de choisir un autre moyen de paiement.
+        </p>
+    `;
+}
+</script>
+
+</body>
+</html>

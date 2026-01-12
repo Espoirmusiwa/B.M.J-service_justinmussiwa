@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mon profil | B.M.J SERVICE</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,Helvetica,sans-serif;}
+
+body{
+    min-height:100vh;
+    background:linear-gradient(rgba(11,28,45,0.85),rgba(11,28,45,0.85)),
+    url("https://images.unsplash.com/photo-1522202176988-66273c2fd55f");
+    background-size:cover;
+    background-position:center;
+    color:#fff;
+}
+
+header{
+    background:rgba(0,0,0,0.35);
+    padding:15px 8%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    backdrop-filter:blur(10px);
+}
+
+header a{color:#fff;text-decoration:none;font-weight:bold;}
+
+.profile-container{
+    max-width:600px;
+    margin:70px auto;
+    padding:40px;
+    border-radius:18px;
+    background:rgba(255,255,255,0.12);
+    backdrop-filter:blur(14px);
+    border:1px solid rgba(255,255,255,0.25);
+}
+
+.profile-container h2{text-align:center;margin-bottom:30px;}
+
+.profile-item{
+    display:flex;
+    justify-content:space-between;
+    padding:15px 0;
+    border-bottom:1px solid rgba(255,255,255,0.2);
+}
+
+.profile-actions{
+    margin-top:35px;
+    display:flex;
+    gap:15px;
+    justify-content:center;
+}
+
+.profile-actions button{
+    padding:14px 28px;
+    border:none;
+    border-radius:8px;
+    font-weight:bold;
+    cursor:pointer;
+    transition:transform .3s,box-shadow .3s;
+}
+
+.edit-btn{background:#ff9800;color:#000;}
+.logout-btn{background:#e53935;color:#fff;}
+
+.profile-actions button:hover{
+    transform:translateY(-4px);
+    box-shadow:0 8px 20px rgba(0,0,0,.35);
+}
+
+/* MODAL */
+.modal{
+    position:fixed;
+    top:0;left:0;
+    width:100%;height:100%;
+    background:rgba(0,0,0,.6);
+    display:none;
+    justify-content:center;
+    align-items:center;
+}
+
+.modal-content{
+    background:#fff;
+    color:#000;
+    padding:30px;
+    border-radius:10px;
+    width:90%;
+    max-width:400px;
+}
+
+.modal-content h3{text-align:center;margin-bottom:20px;}
+
+.modal-content input{
+    width:100%;
+    padding:12px;
+    margin-bottom:15px;
+}
+
+.modal-content button{
+    width:100%;
+    padding:12px;
+    background:#0b1c2d;
+    color:#fff;
+    border:none;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+footer{
+    text-align:center;
+    padding:25px;
+    font-size:14px;
+    background:rgba(0,0,0,.35);
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>B.M.J SERVICE</h1>
+    <a href="dashboard.html">⬅ Tableau de bord</a>
+</header>
+
+<div class="profile-container">
+    <h2>Mon profil</h2>
+
+    <div class="profile-item"><strong>Nom</strong><span id="nom"></span></div>
+    <div class="profile-item"><strong>Email</strong><span id="email"></span></div>
+    <div class="profile-item"><strong>Date</strong><span id="date"></span></div>
+    <div class="profile-item"><strong>Heure</strong><span id="heure"></span></div>
+
+    <div class="profile-actions">
+        <button class="edit-btn" onclick="openModal()">Modifier le profil</button>
+        <button class="logout-btn" onclick="deleteAccount()">Déconnexion</button>
+    </div>
+</div>
+
+<!-- MODAL MODIFICATION -->
+<div class="modal" id="modal">
+    <div class="modal-content">
+        <h3>Modifier le profil</h3>
+        <input type="text" id="newNom" placeholder="Nouveau nom">
+        <input type="email" id="newEmail" placeholder="Nouvel email">
+        <button onclick="saveChanges()">Enregistrer</button>
+    </div>
+</div>
+
+<footer>
+© 2026 B.M.J SERVICE — RDC, Haut-Katanga, Mokambo
+</footer>
+
+<script>
+// Chargement données
+let user = JSON.parse(localStorage.getItem("bmjUser"));
+if(!user){ window.location.href="index.html"; }
+
+document.getElementById("nom").textContent = user.nom;
+document.getElementById("email").textContent = user.email;
+document.getElementById("date").textContent = user.date;
+document.getElementById("heure").textContent = user.heure;
+
+function openModal(){
+    document.getElementById("modal").style.display="flex";
+    document.getElementById("newNom").value=user.nom;
+    document.getElementById("newEmail").value=user.email;
+}
+
+function saveChanges(){
+    user.nom=document.getElementById("newNom").value;
+    user.email=document.getElementById("newEmail").value;
+    localStorage.setItem("bmjUser",JSON.stringify(user));
+    location.reload();
+}
+
+function deleteAccount(){
+    if(confirm("Votre compte sera définitivement supprimé. Continuer ?")){
+        localStorage.removeItem("bmjUser");
+        window.location.href="index.html";
+    }
+}
+</script>
+
+</body>
+</html>

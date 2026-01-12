@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tableau de bord | B.M.J SERVICE</title>
+
+<style>
+* {margin:0; padding:0; box-sizing:border-box; font-family: Arial, Helvetica, sans-serif;}
+
+/* Fond général avec transparence */
+body {
+    background: linear-gradient(rgba(11,28,45,0.6), rgba(11,28,45,0.6)),
+                url('https://images.unsplash.com/photo-1522202176988-66273c2fd55f') no-repeat center center fixed;
+    background-size: cover;
+    color:#fff;
+    min-height:100vh;
+}
+
+/* HEADER */
+header {
+    background-color: rgba(11,28,45,0.85);
+    padding: 15px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 2px solid #ff9800;
+}
+header h1 {font-size:22px;}
+.menu-icon {font-size:28px; cursor:pointer;}
+
+/* MENU */
+.menu {
+    position: absolute;
+    top:65px;
+    right:8%;
+    background-color: rgba(255,255,255,0.95);
+    width:180px;
+    border-radius:6px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    display:none;
+    flex-direction: column;
+    z-index:1000;
+}
+.menu a {
+    padding: 15px;
+    text-decoration: none;
+    color: #0b1c2d;
+    font-weight: bold;
+    border-bottom: 1px solid #eee;
+    text-align:center;
+}
+.menu a:hover {background-color: #f4f6f8;}
+
+/* DASHBOARD BUTTONS */
+.dashboard {
+    display:flex;
+    flex-direction: column;
+    align-items:center;
+    justify-content:center;
+    gap:25px;
+    padding:120px 20px;
+    text-align:center;
+}
+.dashboard a {
+    display:inline-block;
+    padding:20px 50px;
+    font-size:18px;
+    font-weight:bold;
+    text-decoration:none;
+    color:#fff;
+    border-radius:12px;
+    background-color:#ff9800;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    transition: all 0.3s ease;
+    animation: float 3s ease-in-out infinite;
+}
+
+/* Animation au hover */
+.dashboard a:hover {
+    transform: translateY(-8px) scale(1.08);
+    background-color:#e68900;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+}
+
+/* Animation flottante */
+@keyframes float {
+    0% { transform: translateY(0); }
+    50% { transform: translateY(-5px); }
+    100% { transform: translateY(0); }
+}
+
+/* FOOTER */
+footer {
+    background-color: rgba(11,28,45,0.85);
+    color:#fff;
+    text-align:center;
+    padding:30px 8%;
+    font-size:14px;
+    border-radius:15px 15px 0 0;
+    margin-top:50px;
+}
+footer p {margin:5px 0;}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>B.M.J SERVICE</h1>
+<div class="menu-icon" onclick="toggleMenu()">☰</div>
+<div class="menu" id="menu">
+    <a href="mon-profil.html">Mon profil</a>
+    <a href="livres.html">Livres</a>
+    <a href="formation.html">Formation</a>
+    <a href="paiement.html">Paiement VIP</a>
+</div>
+</header>
+
+<div class="dashboard">
+    <a href="formation.html">Accédez à la formation</a>
+    <a href="livres.html">Accédez à la bibliothèque</a>
+    <a href="paiement.html">Abonnement VIP</a>
+</div>
+
+<footer>
+<p>© 2026 B.M.J SERVICE – Plateforme de formation professionnelle</p>
+<p>RÉPUBLIQUE DÉMOCRATIQUE DU CONGO, Province du Haut-Katanga, Territoire de Sakania, Ville de Mokambo</p>
+</footer>
+
+<script>
+function toggleMenu() {
+    const menu = document.getElementById("menu");
+    menu.style.display = (menu.style.display === "flex") ? "none" : "flex";
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Inscription | B.M.J SERVICE</title>
+<style>
+* {margin:0; padding:0; box-sizing:border-box; font-family: Arial, Helvetica, sans-serif;}
+
+body {
+    background: linear-gradient(rgba(11,28,45,0.6), rgba(11,28,45,0.6)),
+                url('https://images.unsplash.com/photo-1522202176988-66273c2fd55f') no-repeat center center fixed;
+    background-size: cover;
+    color:#333;
+    min-height:100vh;
+}
+
+header {
+    background-color: rgba(11,28,45,0.85);
+    padding: 15px 8%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    color:#fff;
+}
+header h1 {font-size:22px;}
+a.back {color:#fff; text-decoration:none; font-weight:bold;}
+
+.container {
+    max-width:500px;
+    background-color: rgba(255,255,255,0.95);
+    margin:60px auto;
+    padding:40px;
+    border-radius:12px;
+    box-shadow:0 5px 20px rgba(0,0,0,0.2);
+}
+
+.container h2 {text-align:center; margin-bottom:25px; color:#0b1c2d;}
+.container p {text-align:center; margin-bottom:30px; font-size:14px;}
+
+form {display:flex; flex-direction:column;}
+label {margin-bottom:5px; font-weight:bold; font-size:14px;}
+input {padding:12px; margin-bottom:20px; border-radius:5px; border:1px solid #ccc; font-size:15px;}
+input:focus {outline:none; border-color:#0b1c2d;}
+
+.btn-inscrire {
+    background-color:#ff9800;
+    border:none;
+    padding:14px;
+    font-size:16px;
+    font-weight:bold;
+    cursor:pointer;
+    border-radius:5px;
+    color:#000;
+    text-align:center;
+    text-decoration:none;
+    transition: all 0.3s;
+}
+.btn-inscrire:hover {background-color:#e68900; transform:scale(1.05);}
+
+.login-link {text-align:center; margin-top:20px; font-size:14px;}
+.login-link a {color:#0b1c2d; font-weight:bold; text-decoration:none;}
+
+.fiche {
+    display:none;
+    max-width:500px;
+    margin:30px auto;
+    padding:30px;
+    border:2px solid #0b1c2d;
+    border-radius:12px;
+    background-color:#fff;
+    box-shadow:0 5px 15px rgba(0,0,0,0.2);
+}
+.fiche h3 {text-align:center; margin-bottom:20px;}
+.fiche p {margin:8px 0; font-size:15px;}
+.signature {margin-top:30px; text-align:right; font-weight:bold;}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>B.M.J SERVICE</h1>
+<a href="index.html" class="back">Accueil</a>
+</header>
+
+<div class="container">
+<h2>Créer un compte</h2>
+<p>Inscrivez-vous pour accéder aux formations et aux livres professionnels.</p>
+
+<form id="inscriptionForm">
+<label for="nom">Nom complet</label>
+<input type="text" id="nom" name="nom" placeholder="Votre nom complet" required>
+
+<label for="email">Adresse email</label>
+<input type="email" id="email" name="email" placeholder="exemple@email.com" required>
+
+<label for="password">Mot de passe</label>
+<input type="password" id="password" name="password" placeholder="Mot de passe" required>
+
+<label for="confirm">Confirmer le mot de passe</label>
+<input type="password" id="confirm" name="confirm" placeholder="Confirmez le mot de passe" required>
+
+<button type="submit" class="btn-inscrire">S’inscrire</button>
+</form>
+
+<div class="login-link">
+Vous avez déjà un compte ? <a href="connexion.html">Se connecter</a>
+</div>
+</div>
+
+<!-- FICHE D'INSCRIPTION -->
+<div class="fiche" id="fiche">
+<h3>Fiche d'inscription B.M.J SERVICE</h3>
+<p><strong>Nom complet :</strong> <span id="ficheNom"></span></p>
+<p><strong>Email :</strong> <span id="ficheEmail"></span></p>
+<p><strong>Date d'inscription :</strong> <span id="ficheDate"></span></p>
+<p><strong>Heure d'inscription :</strong> <span id="ficheHeure"></span></p>
+<p><strong>Responsable :</strong> JUSTIN MUSSIWA</p>
+<div class="signature">Signature : ____________________</div>
+<p style="text-align:center; margin-top:20px;"><strong>Adresse :</strong> RÉPUBLIQUE DÉMOCRATIQUE DU CONGO, Province du Haut-Katanga, Territoire de Sakania, Ville de Mokambo</p>
+</div>
+
+<script>
+// Fonction pour vérifier si l'utilisateur existe
+function isUserExists(email) {
+    let users = JSON.parse(localStorage.getItem("users") || "[]");
+    return users.some(user => user.email === email);
+}
+
+// Soumission du formulaire
+document.getElementById("inscriptionForm").addEventListener("submit", function(e){
+    e.preventDefault();
+
+    const nom = document.getElementById("nom").value;
+    const email = document.getElementById("email").value;
+    const password = document.getElementById("password").value;
+    const confirm = document.getElementById("confirm").value;
+
+    if(password !== confirm){
+        alert("Les mots de passe ne correspondent pas !");
+        return;
+    }
+
+    if(isUserExists(email)){
+        alert("Cet email est déjà inscrit. Veuillez vous connecter.");
+        return;
+    }
+
+    // Ajouter utilisateur au localStorage
+    let users = JSON.parse(localStorage.getItem("users") || "[]");
+    users.push({nom, email, password, date: new Date()});
+    localStorage.setItem("users", JSON.stringify(users));
+
+    // Afficher fiche d'inscription
+    const fiche = document.getElementById("fiche");
+    document.getElementById("ficheNom").textContent = nom;
+    document.getElementById("ficheEmail").textContent = email;
+    const now = new Date();
+    document.getElementById("ficheDate").textContent = now.toLocaleDateString();
+    document.getElementById("ficheHeure").textContent = now.toLocaleTimeString();
+    fiche.style.display = "block";
+
+    // Optionnel : rediriger après quelques secondes
+    // setTimeout(() => { window.location.href = "dashboard.html"; }, 5000);
+});
+</script>
+
+</body>
+</html>

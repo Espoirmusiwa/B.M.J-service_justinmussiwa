@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Connexion | B.M.J SERVICE</title>
+
+<style>
+* {margin:0; padding:0; box-sizing:border-box; font-family: Arial, Helvetica, sans-serif;}
+
+/* Fond général */
+body {
+    background: linear-gradient(rgba(11,28,45,0.7), rgba(11,28,45,0.7)),
+                url('https://images.unsplash.com/photo-1522202176988-66273c2fd55f') no-repeat center center fixed;
+    background-size: cover;
+    color:#fff;
+    min-height:100vh;
+}
+
+/* HEADER */
+header {
+    background-color: rgba(11,28,45,0.85);
+    padding: 15px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 2px solid #ff9800;
+}
+header h1 {font-size:22px;}
+a.back {color:#fff; text-decoration:none; font-weight:bold;}
+
+/* FORM CONTAINER */
+.container {
+    max-width: 450px;
+    background-color: rgba(0,0,0,0.6);
+    margin: 100px auto;
+    padding: 40px;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+    text-align:center;
+}
+.container h2 {
+    margin-bottom: 20px;
+    font-size:28px;
+    color:#ff9800;
+}
+.container p {
+    margin-bottom:30px;
+    font-size:16px;
+}
+
+/* FORM */
+form {
+    display: flex;
+    flex-direction: column;
+    gap:15px;
+}
+label {
+    text-align:left;
+    font-weight:bold;
+}
+input {
+    padding:12px;
+    border-radius:5px;
+    border:none;
+    font-size:15px;
+}
+
+/* BOUTON CONNEXION */
+.btn-connexion {
+    background-color:#ff9800;
+    color:#000;
+    padding:14px;
+    font-weight:bold;
+    text-decoration:none;
+    border-radius:5px;
+    font-size:16px;
+    transition: transform 0.3s, background-color 0.3s;
+}
+.btn-connexion:hover {
+    background-color:#e68900;
+    transform: scale(1.05);
+}
+
+/* LIEN INSCRIPTION */
+.signup-link {
+    margin-top:20px;
+    font-size:14px;
+}
+.signup-link a {color:#ff9800; font-weight:bold; text-decoration:none;}
+
+/* FOOTER */
+footer {
+    background-color: rgba(11,28,45,0.85);
+    color:#fff;
+    text-align:center;
+    padding:30px 8%;
+    font-size:14px;
+    border-radius:15px 15px 0 0;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>B.M.J SERVICE</h1>
+<a href="index.html" class="back">Accueil</a>
+</header>
+
+<div class="container">
+<h2>Connexion</h2>
+<p>Connectez-vous pour accéder à vos formations et à votre bibliothèque.</p>
+
+<!-- Formulaire de connexion avec redirection vers dashboard -->
+<form>
+    <label for="email">Adresse email</label>
+    <input type="email" id="email" name="email" placeholder="exemple@email.com" required>
+
+    <label for="password">Mot de passe</label>
+    <input type="password" id="password" name="password" placeholder="Mot de passe" required>
+
+    <!-- Redirection vers tableau de bord -->
+    <a href="dashboard.html" class="btn-connexion">Se connecter</a>
+</form>
+
+<div class="signup-link">
+    Vous n'avez pas de compte ? <a href="inscription.html">S’inscrire</a>
+</div>
+</div>
+
+<footer>
+<p>© 2026 B.M.J SERVICE – Plateforme de formation professionnelle</p>
+<p>RÉPUBLIQUE DÉMOCRATIQUE DU CONGO, Province du Haut-Katanga, Territoire de Sakania, Ville de Mokambo</p>
+</footer>
+
+</body>
+</html>
